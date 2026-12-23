@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/panel.js": {
+      "includeFiles": "panel/**"
+    }
+  }
+}
