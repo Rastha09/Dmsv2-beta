@@ -1,0 +1,2190 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+	<title>DMSV2 PRO</title>
+<style>
+    :root {
+      --bg: #0D101A;
+      --card: #121622;
+      --surface: #0B0E17;
+      --border: rgba(255, 255, 255, 0.06);
+      --text: #F1F5F9;
+      --muted: #8B95A8;
+      --grad: linear-gradient(90deg, #FF7A2F 0%, #FF1E70 100%);
+      --green: #10B981;
+      --red: #EF4444;
+      --amber: #F59E0B;
+
+      --inset-card: 0 2px 8px rgba(0, 0, 0, 0.35);
+      --inset-stat: 0 1px 4px rgba(0, 0, 0, 0.35);
+      --inset-field: none;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    *::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
+    html {
+      background: var(--bg);
+      overscroll-behavior-y: none;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 78px 14px 128px;
+      line-height: 1.4;
+      overscroll-behavior-y: none;
+    }
+
+    /* Fixed Header */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 14px;
+      background: #0D101A;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .logo-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: var(--grad);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(255, 30, 112, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+    .logo-badge svg {
+      width: 22px;
+      height: 22px;
+      color: #FFFFFF;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+    .brand-clock {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .btn-music {
+      width: 32px;
+      height: 30px;
+      background: #10131F;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #64748B;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--inset-field);
+      transition: 0.18s ease;
+    }
+    .btn-music svg {
+      width: 15px;
+      height: 15px;
+    }
+    .btn-music.on {
+      background: rgba(255, 122, 47, 0.15);
+      border-color: rgba(255, 122, 47, 0.55);
+      color: #FF8E53;
+      box-shadow: var(--inset-field), 0 0 10px rgba(255, 122, 47, 0.22);
+    }
+    .btn-music:active { transform: scale(0.94); }
+    .btn-lang {
+      background: #10131F;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #E2E8F0;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      box-shadow: var(--inset-field);
+    }
+    .btn-lang:active { transform: scale(0.96); }
+    .btn-group {
+      background: #10131F;
+      border: 1px solid rgba(255, 122, 47, 0.35);
+      color: #FF8E53;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow: var(--inset-field);
+    }
+    .btn-group:active { transform: scale(0.96); }
+
+    /* Status Grid */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+    .stat-box {
+      background: #0F131E;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 12px 6px;
+      text-align: center;
+      box-shadow: var(--inset-stat);
+    }
+    .stat-val {
+      font-size: 12.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .stat-lbl {
+      font-size: 9.5px;
+      color: var(--muted);
+      margin-top: 4px;
+      letter-spacing: 0.4px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 8px var(--red);
+    }
+    .dot.on {
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    /* Offline Banner */
+    .offline-banner {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.38);
+      color: #FCA5A5;
+      border-radius: 14px;
+      padding: 10px 13px;
+      margin-bottom: 14px;
+      font-size: 11.5px;
+      font-weight: 600;
+      box-shadow: var(--inset-field);
+    }
+    .offline-banner.show {
+      display: flex;
+    }
+    .offline-banner svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: #F87171;
+    }
+
+    /* Monitoring Card */
+    .monitor-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .monitor-box {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.055);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+      box-shadow: var(--inset-field);
+    }
+    .monitor-num {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: 0.3px;
+    }
+    .monitor-num.skipped { color: #F87171; }
+    .monitor-num.completed { color: #34D399; }
+    .monitor-lbl {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #CBD5E1;
+      margin-top: 5px;
+    }
+    .monitor-sub {
+      font-size: 9.5px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    /* Cards Utama */
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 20px;
+      padding: 15px;
+      margin-bottom: 15px;
+      box-shadow: var(--inset-card);
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+    .card-head-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #E2E8F0;
+      letter-spacing: 0.25px;
+    }
+    .pill-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #0B0E17;
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: inset 1px 2px 4px rgba(0, 0, 0, 0.7);
+      white-space: nowrap;
+    }
+    .pill-tag.danger {
+      background: rgba(239, 68, 68, 0.12);
+      color: #F87171;
+      border: 1px solid rgba(239, 68, 68, 0.32);
+    }
+    .pill-tag.success {
+      background: rgba(16, 185, 129, 0.12);
+      color: #34D399;
+      border: 1px solid rgba(16, 185, 129, 0.32);
+    }
+    .pill-tag.accent {
+      background: rgba(255, 122, 47, 0.14);
+      color: #FF8E53;
+      border: 1px solid rgba(255, 122, 47, 0.38);
+    }
+    .pill-tag.amber {
+      background: rgba(245, 158, 11, 0.14);
+      color: #FBBF24;
+      border: 1px solid rgba(245, 158, 11, 0.38);
+    }
+
+    /* Mode Filter Selector */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .mode-btn {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.055);
+      border-radius: 13px;
+      padding: 10px 11px;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.15s ease;
+      box-shadow: var(--inset-field);
+    }
+    .mode-btn:active { transform: scale(0.97); }
+    .mode-btn .m-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #E2E8F0;
+      display: block;
+    }
+    .mode-btn .m-desc {
+      font-size: 10px;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+    .mode-btn.active {
+      background: rgba(255, 122, 47, 0.11);
+      border-color: rgba(255, 122, 47, 0.55);
+      box-shadow: inset 2px 3px 9px rgba(0, 0, 0, 0.72),
+                  inset 0 0 12px rgba(255, 122, 47, 0.12);
+    }
+    .mode-btn.active .m-title { color: #FF8E53; }
+    .mode-btn.active .m-desc { color: #FDBA74; }
+    .mode-btn.active.off-mode {
+      background: rgba(148, 163, 184, 0.1);
+      border-color: rgba(148, 163, 184, 0.38);
+    }
+    .mode-btn.active.off-mode .m-title { color: #CBD5E1; }
+    .mode-btn.active.off-mode .m-desc { color: #94A3B8; }
+
+    .divider-line {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.05);
+      margin: 6px 0 4px;
+    }
+
+    /* Toggle Rows */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+    }
+    .toggle-row:last-child { border-bottom: none; padding-bottom: 2px; }
+    .toggle-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-right: 10px;
+    }
+    .ico-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.055);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #FF7A2F;
+      box-shadow: var(--inset-field);
+    }
+    .ico-box svg { width: 15px; height: 15px; }
+    .toggle-text {
+      display: flex;
+      flex-direction: column;
+    }
+    .toggle-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: #E2E8F0;
+    }
+    .toggle-sub {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    /* Switch */
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #0B0E17;
+      border-radius: 999px;
+      transition: 0.22s ease;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.85),
+                  inset -1px -1px 3px rgba(255, 255, 255, 0.04);
+    }
+    .slider:before {
+      content: "";
+      position: absolute;
+      height: 18px;
+      width: 18px;
+      left: 2px;
+      top: 2px;
+      background: #CBD5E1;
+      border-radius: 50%;
+      transition: 0.22s ease;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.65);
+    }
+    .switch input:checked + .slider {
+      background: var(--grad);
+      border-color: transparent;
+      box-shadow: inset 1px 2px 4px rgba(0, 0, 0, 0.35);
+    }
+    .switch input:checked + .slider:before {
+      transform: translateX(20px);
+      background: #FFFFFF;
+    }
+    .switch.green input:checked + .slider {
+      background: linear-gradient(90deg, #059669 0%, #10B981 100%);
+    }
+    .switch.amber input:checked + .slider {
+      background: linear-gradient(90deg, #D97706 0%, #F59E0B 100%);
+    }
+
+    /* Inputs */
+    .input-label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .input-field {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 13px;
+      padding: 11px 13px;
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+      user-select: text;
+      font-family: inherit;
+      box-shadow: var(--inset-field);
+    }
+    .input-field::placeholder {
+      color: #545F75;
+      font-weight: 500;
+      font-size: 12.5px;
+    }
+    .input-field:focus {
+      border-color: rgba(255, 122, 47, 0.65);
+      box-shadow: var(--inset-field), 0 0 0 2px rgba(255, 122, 47, 0.16);
+    }
+    textarea.input-field {
+      min-height: 74px;
+      resize: none;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .mt-10 { margin-top: 10px; }
+
+    /* Centered Distance & Fare Layout */
+    .dist-center-wrap {
+      width: 58%;
+      margin: 2px auto 12px auto;
+      text-align: center;
+    }
+    .dist-center-wrap .input-label,
+    .center-col .input-label {
+      text-align: center;
+    }
+    .dist-center-wrap .input-field,
+    .center-col .input-field {
+      text-align: center;
+      font-weight: 700;
+    }
+    .hint-center {
+      text-align: center;
+    }
+
+    /* Preset Pills */
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .preset-row.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+    .preset-row.cols-2 {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .preset-row.compact {
+      margin-bottom: 7px;
+    }
+    .preset-btn {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.055);
+      color: #CBD5E1;
+      border-radius: 11px;
+      padding: 8px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.25;
+      box-shadow: var(--inset-field);
+      transition: 0.15s ease;
+    }
+    .preset-row.cols-3 .preset-btn,
+    .preset-row.cols-2 .preset-btn {
+      padding: 10px 6px;
+      font-size: 11.5px;
+    }
+    .preset-btn small {
+      display: block;
+      font-size: 9px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .preset-btn.active {
+      background: rgba(255, 122, 47, 0.13);
+      border-color: rgba(255, 122, 47, 0.55);
+      color: #FF8E53;
+      box-shadow: inset 2px 3px 8px rgba(0, 0, 0, 0.72),
+                  inset 0 0 10px rgba(255, 122, 47, 0.12);
+    }
+    .preset-btn.active small {
+      color: #FDBA74;
+    }
+    .preset-btn.off-preset.active {
+      background: rgba(148, 163, 184, 0.11);
+      border-color: rgba(148, 163, 184, 0.38);
+      color: #CBD5E1;
+    }
+    .preset-btn.off-preset.active small {
+      color: #94A3B8;
+    }
+    .preset-btn.rating-preset.active {
+      background: rgba(245, 158, 11, 0.13);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #FBBF24;
+      box-shadow: inset 2px 3px 8px rgba(0, 0, 0, 0.72),
+                  inset 0 0 10px rgba(245, 158, 11, 0.12);
+    }
+    .preset-row.dimmed {
+      opacity: 0.52;
+    }
+    .preset-btn:active { transform: scale(0.96); }
+
+    /* Area Chips */
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+    .area-chip {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #FCA5A5;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      box-shadow: inset 1px 2px 4px rgba(0, 0, 0, 0.45);
+    }
+    .area-chip.whitelist {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6EE7B7;
+    }
+    .hint-text {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 7px;
+    }
+
+    /* Fixed Bottom Dock */
+    .bottom-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #0D101A;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 10px 14px 14px;
+      z-index: 50;
+    }
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .btn {
+      border: none;
+      border-radius: 13px;
+      padding: 11px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.18s ease, box-shadow 0.2s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-toggle {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #F87171;
+      box-shadow: var(--inset-field);
+    }
+    .btn-toggle.running {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #34D399;
+      box-shadow: var(--inset-field);
+    }
+    .btn-toggle.locked {
+      background: #101420;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #64748B;
+      opacity: 0.65;
+    }
+    .btn-acc {
+      background: #101420;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #E2E8F0;
+      box-shadow: var(--inset-field);
+    }
+    .btn-save {
+      width: 100%;
+      background: var(--grad);
+      color: #FFFFFF;
+      padding: 13px;
+      font-size: 13px;
+      box-shadow: 0 6px 20px rgba(255, 30, 112, 0.3),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+    .btn-save.unsaved {
+      box-shadow: 0 0 0 2px rgba(255, 122, 47, 0.45),
+                  0 6px 24px rgba(255, 30, 112, 0.55),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    @keyframes shakeBtn {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+    .shake {
+      animation: shakeBtn 0.32s ease;
+    }
+
+    /* Language Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 13, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 320px;
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7), var(--inset-card);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .modal-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #F1F5F9;
+    }
+    .modal-close {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #94A3B8;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .lang-opt {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 13px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      box-shadow: var(--inset-field);
+    }
+    .lang-opt:active { transform: scale(0.98); }
+    .lang-opt.active {
+      background: rgba(255, 122, 47, 0.13);
+      border-color: rgba(255, 122, 47, 0.58);
+    }
+    .lang-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #F1F5F9;
+      text-align: left;
+    }
+    .lang-region {
+      font-size: 10px;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+    .lang-code-pill {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      color: #CBD5E1;
+    }
+    .lang-opt.active .lang-name { color: #FF8E53; }
+    .lang-opt.active .lang-code-pill {
+      background: rgba(255, 122, 47, 0.22);
+      color: #FF8E53;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      opacity: 0;
+      pointer-events: none;
+      background: #151A28;
+      border: 1px solid rgba(255, 122, 47, 0.45);
+      color: #FFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      z-index: 120;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+      white-space: nowrap;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+</style>
+  </head>
+  <body>
+
+	<div id="toast" class="toast">Pengaturan tersimpan</div>
+
+	<!-- Modal Pilih Bahasa (Indonesia & English) -->
+	<div id="langModal" class="modal-backdrop" onclick="if(event.target===this) closeLangModal()">
+	  <div class="modal-box">
+		<div class="modal-head">
+		  <div class="modal-title" data-i18n="select_language">Pilih Bahasa</div>
+		  <button type="button" class="modal-close" onclick="closeLangModal()">&times;</button>
+		</div>
+		<div class="lang-list">
+		  <button type="button" class="lang-opt" data-lang="id" onclick="selectLanguage('id')">
+			<div><span class="lang-name">Bahasa Indonesia</span><span class="lang-region">Indonesian</span></div>
+			<span class="lang-code-pill">ID</span>
+		  </button>
+		  <button type="button" class="lang-opt" data-lang="en" onclick="selectLanguage('en')">
+			<div><span class="lang-name">English</span><span class="lang-region">English / Asia</span></div>
+			<span class="lang-code-pill">EN</span>
+		  </button>
+		</div>
+	  </div>
+	</div>
+
+	<!-- Fixed Header -->
+	<div class="header">
+	  <div class="brand-wrap">
+		<div class="logo-badge">
+		  <img id="brandIconImg" alt="Icon">
+		  <svg id="brandIconFallback" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+			<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+		  </svg>
+		</div>
+		<div>
+		  <div class="brand-title">DMSV2 PRO</div>
+		  <div id="liveClock" class="brand-clock">...</div>
+		</div>
+	  </div>
+	  <div class="header-actions">
+		<button type="button" id="btnMusic" class="btn-music" onclick="toggleMusic()" aria-label="Audio">
+		  <svg id="iconMusicOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+			<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+			<path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+			<path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+		  </svg>
+		  <svg id="iconMusicOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+			<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+			<line x1="23" y1="9" x2="17" y2="15"/>
+			<line x1="17" y1="9" x2="23" y2="15"/>
+		  </svg>
+		</button>
+		<button type="button" id="btnLang" class="btn-lang" onclick="openLangModal()">ID &#9662;</button>
+		<button type="button" class="btn-group" onclick="openGroup()" data-i18n="btn_group">ADMIN</button>
+	  </div>
+	</div>
+
+	<!-- Status Grid -->
+	<div class="stat-grid">
+	  <div class="stat-box">
+		<div class="stat-val"><span id="svcDot" class="dot"></span><span id="svcText">STOP</span></div>
+		<div class="stat-lbl" data-i18n="stat_svc">STATUS</div>
+	  </div>
+	  <div class="stat-box">
+		<div class="stat-val"><span id="accDot" class="dot"></span><span id="accText">OFF</span></div>
+		<div class="stat-lbl" data-i18n="stat_acc">ACCESSIBILITY</div>
+	  </div>
+	  <div class="stat-box">
+		<div class="stat-val" id="activeCount" style="color:#FF7A2F;">0 AKTIF</div>
+		<div class="stat-lbl" data-i18n="stat_features">FITUR</div>
+	  </div>
+	</div>
+
+	<!-- Banner Peringatan Offline -->
+	<div id="offlineBanner" class="offline-banner">
+	  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+		<line x1="1" y1="1" x2="23" y2="23"/>
+		<path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/>
+		<path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/>
+		<path d="M10.71 5.05A16 16 0 0 1 22.58 9"/>
+		<path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/>
+		<path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+		<line x1="12" y1="20" x2="12.01" y2="20"/>
+	  </svg>
+	  <span data-i18n="banner_offline">Tidak ada koneksi internet — Layanan tidak dapat diaktifkan</span>
+	</div>
+
+	<!-- Monitoring Realtime -->
+	<div class="card">
+	  <div class="card-head">
+		<div class="card-title" data-i18n="card_monitoring">Monitoring Order</div>
+		<span class="pill-tag success" data-i18n="pill_live">REALTIME</span>
+	  </div>
+
+	  <div class="monitor-grid">
+		<div class="monitor-box">
+		  <div id="statSkipped" class="monitor-num skipped">0</div>
+		  <div class="monitor-lbl" data-i18n="mon_skipped_t">Order Dilewati</div>
+		  <div class="monitor-sub" data-i18n="mon_skipped_d">Tidak sesuai filter</div>
+		</div>
+		<div class="monitor-box">
+		  <div id="statCompleted" class="monitor-num completed">0</div>
+		  <div class="monitor-lbl" data-i18n="mon_completed_t">Order Diselesaikan</div>
+		  <div class="monitor-sub" data-i18n="mon_completed_d">Perjalanan selesai</div>
+		</div>
+	  </div>
+	</div>
+
+	<!-- Card 1: Kontrol Filter Order -->
+	<div class="card">
+	  <div class="card-head">
+		<div class="card-title" data-i18n="card_filter">Kontrol Filter Order</div>
+		<span id="modePill" class="pill-tag">MANUAL</span>
+	  </div>
+
+	  <div class="mode-grid">
+		<button type="button" class="mode-btn off-mode" data-mode="off" onclick="setFilterMode('off')">
+		  <span class="m-title" data-i18n="mode_off_t">Manual</span>
+		  <span class="m-desc" data-i18n="mode_off_d">Pilihan standar</span>
+		</button>
+		<button type="button" class="mode-btn" data-mode="all" onclick="setFilterMode('all')">
+		  <span class="m-title" data-i18n="mode_all_t">Semua Order</span>
+		  <span class="m-desc" data-i18n="mode_all_d">Bebas min &amp; max harga</span>
+		</button>
+		<button type="button" class="mode-btn" data-mode="sortir_skip" onclick="setFilterMode('sortir_skip')">
+		  <span class="m-title" data-i18n="mode_skip_t">Sortir + Skip</span>
+		  <span class="m-desc" data-i18n="mode_skip_d">Tidak cocok = Lewati</span>
+		</button>
+		<button type="button" class="mode-btn" data-mode="sortir_noskip" onclick="setFilterMode('sortir_noskip')">
+		  <span class="m-title" data-i18n="mode_noskip_t">Sortir No Skip</span>
+		  <span class="m-desc" data-i18n="mode_noskip_d">Tidak cocok = Diamkan</span>
+		</button>
+	  </div>
+
+	  <div class="divider-line"></div>
+
+	  <div class="toggle-row">
+		<div class="toggle-info">
+		  <div class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+		  <div class="toggle-text">
+			<span class="toggle-label" data-i18n="tog_pick_t">Pilih Daftar Order</span>
+			<span class="toggle-sub" data-i18n="tog_pick_d">Buka order di daftar list yang sesuai filter</span>
+		  </div>
+		</div>
+		<label class="switch"><input type="checkbox" id="quick_pick" onchange="onSettingChanged()"><span class="slider"></span></label>
+	  </div>
+
+	  <div class="toggle-row">
+		<div class="toggle-info">
+		  <div class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg></div>
+		  <div class="toggle-text">
+			<span class="toggle-label" data-i18n="tog_chain_t">Orderan Berantai</span>
+			<span class="toggle-sub" data-i18n="tog_chain_d">Proses rantai permintaan saat masih jalan</span>
+		  </div>
+		</div>
+		<label class="switch"><input type="checkbox" id="support_berantai" onchange="onSettingChanged()"><span class="slider"></span></label>
+	  </div>
+
+	  <div class="toggle-row">
+		<div class="toggle-info">
+		  <div class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div>
+		  <div class="toggle-text">
+			<span class="toggle-label" data-i18n="tog_kurir_t">Khusus Order Kurir</span>
+			<span class="toggle-sub" data-i18n="tog_kurir_d">Hanya ambil order jenis Kurir / Paket</span>
+		  </div>
+		</div>
+		<label class="switch"><input type="checkbox" id="only_kurir" onchange="onSettingChanged()"><span class="slider"></span></label>
+	  </div>
+
+	  <div class="toggle-row">
+		<div class="toggle-info">
+		  <div class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15h6"/></svg></div>
+		  <div class="toggle-text">
+			<span class="toggle-label" data-i18n="tog_desc_t">Skip Orderan Berdeskripsi</span>
+			<span class="toggle-sub" data-i18n="tog_desc_d">Lewati order yang memiliki catatan penumpang</span>
+		  </div>
+		</div>
+		<label class="switch"><input type="checkbox" id="skip_deskripsi" onchange="onSettingChanged()"><span class="slider"></span></label>
+	  </div>
+
+	  <div class="toggle-row">
+		<div class="toggle-info">
+		  <div class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg></div>
+		  <div class="toggle-text">
+			<span class="toggle-label" data-i18n="tog_ovo_t">Skip Transfer Manual / OVO</span>
+			<span class="toggle-sub" data-i18n="tog_ovo_d">Lewati order dengan pembayaran transfer manual / OVO</span>
+		  </div>
+		</div>
+		<label class="switch"><input type="checkbox" id="skip_transfer_ovo" onchange="onSettingChanged()"><span class="slider"></span></label>
+	  </div>
+
+	  <div class="toggle-row">
+		<div class="toggle-info">
+		  <div class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3h-1M14 20h3M20 20h.01"/></svg></div>
+		  <div class="toggle-text">
+			<span class="toggle-label" data-i18n="tog_qris_t">Skip Pembayaran QRIS</span>
+			<span class="toggle-sub" data-i18n="tog_qris_d">Lewati order dengan metode pembayaran QRIS</span>
+		  </div>
+		</div>
+		<label class="switch"><input type="checkbox" id="skip_qris" onchange="onSettingChanged()"><span class="slider"></span></label>
+	  </div>
+
+	  <div class="toggle-row">
+		<div class="toggle-info">
+		  <div class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="6" cy="19" r="2.5"/><line x1="6" y1="7.5" x2="6" y2="9.5"/><line x1="6" y1="14.5" x2="6" y2="16.5"/><line x1="12" y1="5" x2="20" y2="5"/><line x1="12" y1="12" x2="20" y2="12"/><line x1="12" y1="19" x2="20" y2="19"/></svg></div>
+		  <div class="toggle-text">
+			<span class="toggle-label" data-i18n="tog_multistop_t">Skip Multi Tujuan (2+ Titik)</span>
+			<span class="toggle-sub" data-i18n="tog_multistop_d">Lewati order dengan lebih dari 1 titik pengantaran</span>
+		  </div>
+		</div>
+		<label class="switch"><input type="checkbox" id="skip_multi_stop" onchange="onSettingChanged()"><span class="slider"></span></label>
+	  </div>
+
+	  <div class="toggle-row">
+		<div class="toggle-info">
+		  <div class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+		  <div class="toggle-text">
+			<span class="toggle-label" data-i18n="tog_sound_t">Suara Notif Orderan</span>
+			<span class="toggle-sub" data-i18n="tog_sound_d">Bunyi saat penawaran terkirim / menunggu balasan</span>
+		  </div>
+		</div>
+		<label class="switch"><input type="checkbox" id="order_sound_enabled" checked onchange="onSettingChanged()"><span class="slider"></span></label>
+	  </div>
+
+	  <div class="toggle-row">
+		<div class="toggle-info">
+		  <div class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 10h.01"/><path d="M15 10h.01"/><path d="M12 2a8 8 0 0 0-8 8v12l3-3 2.5 2.5L12 19l2.5 2.5L17 19l3 3V10a8 8 0 0 0-8-8z"/></svg></div>
+		  <div class="toggle-text">
+			<span class="toggle-label" data-i18n="tog_ghost_t">Mode Ghost (Penyamaran)</span>
+			<span class="toggle-sub" data-i18n="tog_ghost_d">Samarkan pola sentuhan &amp; geser agar lebih natural</span>
+		  </div>
+		</div>
+		<label class="switch"><input type="checkbox" id="ghost_mode_enabled" onchange="onSettingChanged()"><span class="slider"></span></label>
+	  </div>
+	</div>
+
+	<!-- Card: Ping Booster -->
+	<div class="card">
+	  <div class="card-head">
+		<div class="card-title" data-i18n="card_ping">Ping Booster</div>
+		<div class="card-head-right">
+		  <span id="pingPill" class="pill-tag">OFF</span>
+		  <label class="switch">
+			<input type="checkbox" id="ping_booster_enabled" onchange="updatePingUi(); onSettingChanged();">
+			<span class="slider"></span>
+		  </label>
+		</div>
+	  </div>
+
+	  <div id="pingControlWrap">
+		<div class="preset-row cols-2">
+		  <button type="button" class="preset-btn ping-preset" data-host="1.1.1.1" onclick="setPingPreset('1.1.1.1')">1.1.1.1<small data-i18n="ping_cf_sub">Cloudflare</small></button>
+		  <button type="button" class="preset-btn ping-preset" data-host="8.8.8.8" onclick="setPingPreset('8.8.8.8')">8.8.8.8<small data-i18n="ping_gg_sub">Google DNS</small></button>
+		</div>
+
+		<label class="input-label" for="ping_booster_host" data-i18n="lbl_ping_host">Host / IP Target Ping</label>
+		<input type="text" id="ping_booster_host" class="input-field" placeholder="Contoh: 1.1.1.1 atau 8.8.8.8" value="1.1.1.1" oninput="updatePingUi(); checkDirtyState();">
+	  </div>
+	  <div class="hint-text" data-i18n="hint_ping">Menjaga jalur koneksi tetap aktif dengan ping ringan berkala (1.1.1.1 / 8.8.8.8) saat layanan berjalan.</div>
+	</div>
+
+	<!-- Card 2: Pilih Waktu Tiba (Popup Estimasi) -->
+	<div class="card">
+	  <div class="card-head">
+		<div class="card-title" data-i18n="card_arrival">Pilih Waktu Tiba</div>
+		<span id="arrivalPill" class="pill-tag accent">ESTIMASI (GPS)</span>
+	  </div>
+
+	  <div class="preset-row compact">
+		<button type="button" class="preset-btn arrival-preset" data-eta="auto" onclick="setArrivalMode('auto')">GPS<small data-i18n="eta_auto_sub">Estimasi</small></button>
+		<button type="button" class="preset-btn arrival-preset" data-eta="1" onclick="setArrivalMode('1')">1<small data-i18n="eta_unit">mnt</small></button>
+		<button type="button" class="preset-btn arrival-preset" data-eta="2" onclick="setArrivalMode('2')">2<small data-i18n="eta_unit">mnt</small></button>
+		<button type="button" class="preset-btn arrival-preset" data-eta="3" onclick="setArrivalMode('3')">3<small data-i18n="eta_unit">mnt</small></button>
+	  </div>
+
+	  <div class="preset-row compact">
+		<button type="button" class="preset-btn arrival-preset" data-eta="5" onclick="setArrivalMode('5')">5<small data-i18n="eta_unit">mnt</small></button>
+		<button type="button" class="preset-btn arrival-preset" data-eta="10" onclick="setArrivalMode('10')">10<small data-i18n="eta_unit">mnt</small></button>
+		<button type="button" class="preset-btn arrival-preset" data-eta="15" onclick="setArrivalMode('15')">15<small data-i18n="eta_unit">mnt</small></button>
+		<button type="button" class="preset-btn arrival-preset off-preset" data-eta="off" onclick="setArrivalMode('off')">Manual<small>OFF</small></button>
+	  </div>
+
+	  <div class="hint-text" data-i18n="hint_arrival">Pilih waktu penjemputan saat popup "Seberapa cepat Anda akan tiba?" muncul.</div>
+	</div>
+
+	<!-- Card 3: Segarkan Daftar -->
+	<div class="card">
+	  <div class="card-head">
+		<div class="card-title" data-i18n="card_refresh">Segarkan Daftar</div>
+		<div class="card-head-right">
+		  <span id="refreshPill" class="pill-tag">OFF</span>
+		  <label class="switch">
+			<input type="checkbox" id="list_refresh_enabled" onchange="updateRefreshUi(); onSettingChanged();">
+			<span class="slider"></span>
+		  </label>
+		</div>
+	  </div>
+
+	  <div class="preset-row">
+		<button type="button" class="preset-btn refresh-preset" data-ms="100" onclick="setRefreshPreset(100)">100<small data-i18n="spd_super">Super Cepat</small></button>
+		<button type="button" class="preset-btn refresh-preset" data-ms="500" onclick="setRefreshPreset(500)">500<small data-i18n="spd_fast">Cepat</small></button>
+		<button type="button" class="preset-btn refresh-preset" data-ms="1000" onclick="setRefreshPreset(1000)">1000<small data-i18n="spd_normal">Normal</small></button>
+		<button type="button" class="preset-btn refresh-preset" data-ms="2000" onclick="setRefreshPreset(2000)">2000<small data-i18n="spd_slow">Santai</small></button>
+	  </div>
+
+	  <label class="input-label" for="refresh_speed_ms" data-i18n="lbl_refresh">Kecepatan Tarik Layar (ms, minimal 100 — makin kecil makin cepat)</label>
+	  <input type="number" step="50" min="100" id="refresh_speed_ms" class="input-field" placeholder="Contoh: 500 atau 1000 (ms)" value="500" oninput="updateRefreshUi(); checkDirtyState();">
+	  <div class="hint-text" data-i18n="hint_refresh">100 = Super Cepat &bull; 500 = Cepat &bull; 1000 = Sedang / Normal.</div>
+	</div>
+
+	<!-- Card 4: Tawar Ongkos Otomatis (Di Atas Batas Jarak & Nominal) -->
+	<div class="card">
+	  <div class="card-head">
+		<div class="card-title" data-i18n="card_bid">Tawar Ongkos Otomatis</div>
+		<div class="card-head-right">
+		  <span id="bidPill" class="pill-tag">OFF</span>
+		  <label class="switch">
+			<input type="checkbox" id="auto_bid_highest" onchange="updateAutoBidUi(); onSettingChanged();">
+			<span class="slider"></span>
+		  </label>
+		</div>
+	  </div>
+
+	  <div id="bidOptionRow" class="preset-row cols-3">
+		<button type="button" class="preset-btn bid-preset" data-bid="wajar" onclick="setAutoBidLevel('wajar')">
+		  <span data-i18n="bid_wajar_t">Harga Wajar</span>
+		  <small data-i18n="bid_wajar_d">Opsi 1</small>
+		</button>
+		<button type="button" class="preset-btn bid-preset" data-bid="sedang" onclick="setAutoBidLevel('sedang')">
+		  <span data-i18n="bid_sedang_t">Harga Sedang</span>
+		  <small data-i18n="bid_sedang_d">Opsi 2</small>
+		</button>
+		<button type="button" class="preset-btn bid-preset" data-bid="tinggi" onclick="setAutoBidLevel('tinggi')">
+		  <span data-i18n="bid_tinggi_t">Harga Tinggi</span>
+		  <small data-i18n="bid_tinggi_d">Opsi 3</small>
+		</button>
+	  </div>
+
+	  <div class="hint-text" data-i18n="hint_bid">Pilih opsi 1/2/3 di kiri ikon pensil (jika cuma 2 opsi, Sedang/Tinggi ambil opsi ke-2). Order berlabel Harga wajar langsung diterima.</div>
+	</div>
+
+	<!-- Card 5: Filter Jarak & Harga -->
+	<div class="card">
+	  <div class="card-head">
+		<div class="card-title" data-i18n="card_dist_price">Batas Jarak &amp; Nominal</div>
+		<span class="pill-tag" data-i18n="pill_filter">Filter</span>
+	  </div>
+
+	  <div class="dist-center-wrap">
+		<label class="input-label" for="max_jarak" data-i18n="lbl_pickup">Max Jarak Jemput (KM)</label>
+		<input type="number" step="0.1" id="max_jarak" class="input-field" placeholder="Contoh: 2.0 (0 = Bebas)" value="0" oninput="checkDirtyState()">
+	  </div>
+
+	  <div class="grid-2">
+		<div class="center-col">
+		  <label class="input-label" for="min_harga" data-i18n="lbl_min_price">Min Harga</label>
+		  <input type="number" id="min_harga" class="input-field" placeholder="Contoh: 10000" value="0" oninput="checkDirtyState()">
+		</div>
+		<div class="center-col">
+		  <label class="input-label" for="max_harga" data-i18n="lbl_max_price">Max Harga</label>
+		  <input type="number" id="max_harga" class="input-field" placeholder="0 = Bebas" value="0" oninput="checkDirtyState()">
+		</div>
+	  </div>
+	  <div class="hint-text hint-center" data-i18n="hint_dist">Isi 0 pada kolom jarak jemput atau harga jika ingin tanpa batas.</div>
+	</div>
+
+	<!-- Card 6: Filter Rating Penumpang -->
+	<div class="card">
+	  <div class="card-head">
+		<div class="card-title" data-i18n="card_rating">Filter Rating Penumpang</div>
+		<div class="card-head-right">
+		  <span id="ratingPill" class="pill-tag">OFF</span>
+		  <label class="switch amber">
+			<input type="checkbox" id="min_rating_enabled" onchange="updateRatingUi(); onSettingChanged();">
+			<span class="slider"></span>
+		  </label>
+		</div>
+	  </div>
+
+	  <div class="preset-row">
+		<button type="button" class="preset-btn rating-preset" data-rating="4.5" onclick="setRatingPreset(4.5)">&#9733; 4.5</button>
+		<button type="button" class="preset-btn rating-preset" data-rating="4.7" onclick="setRatingPreset(4.7)">&#9733; 4.7</button>
+		<button type="button" class="preset-btn rating-preset" data-rating="4.8" onclick="setRatingPreset(4.8)">&#9733; 4.8</button>
+		<button type="button" class="preset-btn rating-preset" data-rating="4.9" onclick="setRatingPreset(4.9)">&#9733; 4.9</button>
+	  </div>
+
+	  <label class="input-label" for="min_rating" data-i18n="lbl_rating">Minimal Rating Penumpang (0.0 &ndash; 5.0)</label>
+	  <input type="number" step="0.1" min="0" max="5" id="min_rating" class="input-field" placeholder="Contoh: 4.5" value="4.5" oninput="updateRatingUi(); checkDirtyState();">
+	  <div class="hint-text" data-i18n="hint_rating">Order dengan rating di bawah batas dilewati dari daftar.</div>
+	</div>
+
+	<!-- Card 7: Prioritas / Whitelist Area -->
+	<div class="card">
+	  <div class="card-head">
+		<div class="card-title" data-i18n="card_whitelist">Prioritas / Whitelist Area</div>
+		<div class="card-head-right">
+		  <span id="whitelistCountPill" class="pill-tag">0 AREA</span>
+		  <label class="switch green">
+			<input type="checkbox" id="whitelist_area_enabled" onchange="renderAllChips(); onSettingChanged();">
+			<span class="slider"></span>
+		  </label>
+		</div>
+	  </div>
+
+	  <label class="input-label" for="whitelist_area_list" data-i18n="lbl_csv">Pisahkan setiap kata/area dengan koma (,)</label>
+	  <textarea id="whitelist_area_list" class="input-field" placeholder="Contoh: sudirman,kuningan,senayan" oninput="renderAllChips(); onSettingChanged();"></textarea>
+	  <div id="whitelistChipWrap" class="chip-wrap"></div>
+	  <div class="hint-text" data-i18n="hint_whitelist">Jika aktif &amp; terisi, hanya mengambil order yang tujuan (Titik B) memuat salah satu area di atas.</div>
+	</div>
+
+	<!-- Card 8: Blok Area (Blacklist) -->
+	<div class="card">
+	  <div class="card-head">
+		<div class="card-title" data-i18n="card_blacklist">Blok Area Rawan</div>
+		<div class="card-head-right">
+		  <span id="areaCountPill" class="pill-tag">0 AREA</span>
+		  <label class="switch">
+			<input type="checkbox" id="blok_area_enabled" onchange="renderAllChips(); onSettingChanged();">
+			<span class="slider"></span>
+		  </label>
+		</div>
+	  </div>
+
+	  <label class="input-label" for="blok_area_list" data-i18n="lbl_csv">Pisahkan setiap kata/area dengan koma (,)</label>
+	  <textarea id="blok_area_list" class="input-field" placeholder="Contoh: pluit,cengkareng,kapuk" oninput="renderAllChips(); onSettingChanged();"></textarea>
+	  <div id="areaChipWrap" class="chip-wrap"></div>
+	  <div class="hint-text" data-i18n="hint_blacklist">Order yang alamat tujuan (Titik B) memuat salah satu kata di atas akan dilewati.</div>
+	</div>
+
+	<!-- Fixed Bottom Controls -->
+	<div class="bottom-dock">
+	  <div class="action-row">
+		<button id="btnToggleSvc" class="btn btn-toggle" onclick="toggleService()">MULAI</button>
+		<button class="btn btn-acc" onclick="openAccessibility()" data-i18n="btn_acc">ACCESSIBILITY</button>
+	  </div>
+	  <button id="btnSave" class="btn btn-save" onclick="saveConfig()">SIMPAN PENGATURAN</button>
+	</div>
+
+<script>
+    var I18N = {
+      id: {
+        days: ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"],
+        months: ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"],
+        select_language: "Pilih Bahasa",
+        btn_group: "ADMIN",
+        stat_svc: "STATUS",
+        stat_acc: "ACCESSIBILITY",
+        stat_features: "FITUR",
+        status_active: "AKTIF",
+        status_stop: "STOP",
+        active_suffix: "AKTIF",
+        area_suffix: "AREA",
+        banner_offline: "Tidak ada koneksi internet — Layanan tidak dapat diaktifkan",
+        card_monitoring: "Monitoring Order",
+        pill_live: "REALTIME",
+        mon_skipped_t: "Order Dilewati",
+        mon_skipped_d: "Tidak sesuai filter",
+        mon_completed_t: "Order Diselesaikan",
+        mon_completed_d: "Perjalanan selesai",
+        card_filter: "Kontrol Filter Order",
+        mode_off_t: "Manual", mode_off_d: "Pilihan standar",
+        mode_all_t: "Semua Order", mode_all_d: "Bebas min & max harga",
+        mode_skip_t: "Sortir + Skip", mode_skip_d: "Tidak cocok = Lewati",
+        mode_noskip_t: "Sortir No Skip", mode_noskip_d: "Tidak cocok = Diamkan",
+        pill_manual: "MANUAL", pill_all: "SEMUA ORDER", pill_skip: "SORTIR + SKIP", pill_noskip: "SORTIR NO SKIP",
+        tog_pick_t: "Pilih Daftar Order", tog_pick_d: "Buka order di daftar list yang sesuai filter",
+        tog_chain_t: "Orderan Berantai", tog_chain_d: "Proses rantai permintaan saat masih jalan",
+        tog_kurir_t: "Khusus Order Kurir", tog_kurir_d: "Hanya ambil order jenis Kurir / Paket",
+        tog_desc_t: "Skip Orderan Berdeskripsi", tog_desc_d: "Lewati order yang memiliki catatan penumpang",
+        tog_ovo_t: "Skip Transfer Manual / OVO", tog_ovo_d: "Lewati order dengan pembayaran transfer manual / OVO",
+        tog_qris_t: "Skip Pembayaran QRIS", tog_qris_d: "Lewati order dengan metode pembayaran QRIS",
+        tog_multistop_t: "Skip Multi Tujuan (2+ Titik)", tog_multistop_d: "Lewati order dengan lebih dari 1 titik pengantaran",
+        tog_sound_t: "Suara Notif Orderan", tog_sound_d: "Bunyi saat penawaran terkirim / menunggu balasan",
+        tog_ghost_t: "Mode Ghost (Penyamaran)", tog_ghost_d: "Samarkan pola sentuhan & geser agar lebih natural",
+        card_ping: "Ping Booster",
+        ping_cf_sub: "Cloudflare", ping_gg_sub: "Google DNS",
+        lbl_ping_host: "Host / IP Target Ping",
+        ph_ping_host: "Contoh: 1.1.1.1 atau 8.8.8.8",
+        hint_ping: "Menjaga jalur koneksi tetap aktif dengan ping ringan berkala (1.1.1.1 / 8.8.8.8) saat layanan berjalan.",
+        card_arrival: "Pilih Waktu Tiba",
+        eta_auto_sub: "Estimasi", eta_unit: "mnt",
+        eta_pill_auto: "ESTIMASI (GPS)", eta_pill_unit: "MNT",
+        hint_arrival: "Pilih waktu penjemputan saat popup \"Seberapa cepat Anda akan tiba?\" muncul.",
+        card_refresh: "Segarkan Daftar",
+        spd_super: "Super Cepat", spd_fast: "Cepat", spd_normal: "Normal", spd_slow: "Santai",
+        spd_tag_super: "SUPER", spd_tag_fast: "CEPAT", spd_tag_normal: "NORMAL", spd_tag_slow: "SANTAI",
+        lbl_refresh: "Kecepatan Tarik Layar (ms, minimal 100 — makin kecil makin cepat)",
+        ph_refresh: "Contoh: 500 atau 1000 (ms)",
+        hint_refresh: "100 = Super Cepat • 500 = Cepat • 1000 = Sedang / Normal.",
+        card_bid: "Tawar Ongkos Otomatis",
+        bid_wajar_t: "Harga Wajar", bid_wajar_d: "Opsi 1",
+        bid_sedang_t: "Harga Sedang", bid_sedang_d: "Opsi 2",
+        bid_tinggi_t: "Harga Tinggi", bid_tinggi_d: "Opsi 3",
+        bid_tag_wajar: "WAJAR 1", bid_tag_sedang: "SEDANG 2", bid_tag_tinggi: "TINGGI 3",
+        hint_bid: "Pilih opsi 1/2/3 di kiri ikon pensil (jika cuma 2 opsi, Sedang/Tinggi ambil opsi ke-2). Order berlabel Harga wajar langsung diterima.",
+        card_dist_price: "Batas Jarak & Nominal", pill_filter: "Filter",
+        lbl_pickup: "Max Jarak Jemput (KM)",
+        lbl_min_price: "Min Harga", lbl_max_price: "Max Harga",
+        ph_pickup: "Contoh: 2.0 (0 = Bebas)",
+        ph_min_price: "Contoh: 10000", ph_max_price: "0 = Bebas",
+        hint_dist: "Isi 0 pada kolom jarak jemput atau harga jika ingin tanpa batas.",
+        card_rating: "Filter Rating Penumpang",
+        lbl_rating: "Minimal Rating Penumpang (0.0 – 5.0)", ph_rating: "Contoh: 4.5",
+        hint_rating: "Order dengan rating di bawah batas dilewati dari daftar.",
+        card_whitelist: "Prioritas / Whitelist Area",
+        card_blacklist: "Blok Area Rawan",
+        lbl_csv: "Pisahkan setiap kata/area dengan koma (,)",
+        ph_whitelist: "Contoh: sudirman,kuningan,senayan",
+        ph_blacklist: "Contoh: pluit,cengkareng,kapuk",
+        hint_whitelist: "Jika aktif & terisi, hanya mengambil order yang tujuan (Titik B) memuat salah satu area di atas.",
+        hint_blacklist: "Order yang alamat tujuan (Titik B) memuat salah satu kata di atas akan dilewati.",
+        btn_start: "MULAI", btn_stop: "BERHENTI", btn_acc: "ACCESSIBILITY",
+        btn_save: "SIMPAN PENGATURAN", btn_save_dirty: "SIMPAN PERUBAHAN ●",
+        toast_saved: "Pengaturan tersimpan, siap digunakan",
+        toast_save_first: "Wajib simpan pengaturan dulu sebelum mulai!",
+        toast_no_internet: "Tidak ada koneksi internet! Aktifkan internet dulu.",
+        toast_need_acc: "Aktifkan Accessibility dulu!",
+        toast_need_indrive: "Install aplikasi inDriver terlebih dahulu!",
+        toast_started: "DMSV2 PRO diaktifkan",
+        toast_stopped: "DMSV2 PRO dihentikan",
+        toast_lang: "Bahasa diubah: Bahasa Indonesia",
+        toast_music_on: "Musik: ON",
+        toast_music_off: "Musik: OFF"
+      },
+      en: {
+        days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+        months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        select_language: "Select Language",
+        btn_group: "ADMIN",
+        stat_svc: "STATUS",
+        stat_acc: "ACCESSIBILITY",
+        stat_features: "FEATURES",
+        status_active: "ACTIVE",
+        status_stop: "STOP",
+        active_suffix: "ON",
+        area_suffix: "AREAS",
+        banner_offline: "No internet connection — Service cannot be activated",
+        card_monitoring: "Order Monitoring",
+        pill_live: "REALTIME",
+        mon_skipped_t: "Skipped Orders",
+        mon_skipped_d: "Did not match filter",
+        mon_completed_t: "Completed Orders",
+        mon_completed_d: "Trips finished",
+        card_filter: "Order Filter Control",
+        mode_off_t: "Manual", mode_off_d: "Standard mode",
+        mode_all_t: "All Orders", mode_all_d: "Ignore min & max fare",
+        mode_skip_t: "Filter + Skip", mode_skip_d: "Unmatched = Skip",
+        mode_noskip_t: "Filter No Skip", mode_noskip_d: "Unmatched = Hold",
+        pill_manual: "MANUAL", pill_all: "ALL ORDERS", pill_skip: "FILTER + SKIP", pill_noskip: "FILTER NO SKIP",
+        tog_pick_t: "Select Order List", tog_pick_d: "Open matching rides directly from order list",
+        tog_chain_t: "Chained Rides", tog_chain_d: "Process next ride offers during active trip",
+        tog_kurir_t: "Courier Orders Only", tog_kurir_d: "Only accept Courier / Parcel delivery orders",
+        tog_desc_t: "Skip Orders With Note", tog_desc_d: "Skip orders that include passenger comments",
+        tog_ovo_t: "Skip Manual Transfer / OVO", tog_ovo_d: "Skip orders with OVO / manual transfer payment",
+        tog_qris_t: "Skip QRIS Payment", tog_qris_d: "Skip orders with QRIS payment method",
+        tog_multistop_t: "Skip Multi-Stop (2+ Dropoffs)", tog_multistop_d: "Skip orders with more than 1 dropoff point",
+        tog_sound_t: "Order Offer Sound", tog_sound_d: "Play alert sound when an offer is sent and awaiting response",
+        tog_ghost_t: "Ghost Mode (Stealth)", tog_ghost_d: "Naturalize touch coordinates, timing & swipe curves",
+        card_ping: "Ping Booster",
+        ping_cf_sub: "Cloudflare", ping_gg_sub: "Google DNS",
+        lbl_ping_host: "Ping Target Host / IP",
+        ph_ping_host: "e.g. 1.1.1.1 or 8.8.8.8",
+        hint_ping: "Keeps network path warm with lightweight periodic pings (1.1.1.1 / 8.8.8.8) while service runs.",
+        card_arrival: "Arrival Time Selection",
+        eta_auto_sub: "GPS ETA", eta_unit: "min",
+        eta_pill_auto: "GPS ETA", eta_pill_unit: "MIN",
+        hint_arrival: "Picks arrival time when \"How soon will you arrive?\" appears.",
+        card_refresh: "Refresh Order List",
+        spd_super: "Super Fast", spd_fast: "Fast", spd_normal: "Normal", spd_slow: "Relaxed",
+        spd_tag_super: "SUPER", spd_tag_fast: "FAST", spd_tag_normal: "NORMAL", spd_tag_slow: "SLOW",
+        lbl_refresh: "Pull-to-Refresh Speed (ms, min 100 — lower is faster)",
+        ph_refresh: "e.g. 500 or 1000 (ms)",
+        hint_refresh: "100 = Super Fast • 500 = Fast • 1000 = Normal.",
+        card_bid: "Auto Counter-Offer",
+        bid_wajar_t: "Fair Fare", bid_wajar_d: "Option 1",
+        bid_sedang_t: "Medium Fare", bid_sedang_d: "Option 2",
+        bid_tinggi_t: "High Fare", bid_tinggi_d: "Option 3",
+        bid_tag_wajar: "FAIR 1", bid_tag_sedang: "MEDIUM 2", bid_tag_tinggi: "HIGH 3",
+        hint_bid: "Picks option 1/2/3 left of the pencil icon (if only 2 options appear, Medium/High picks option 2). Fair price orders are accepted directly.",
+        card_dist_price: "Distance & Fare Limits", pill_filter: "Filter",
+        lbl_pickup: "Max Pickup Dist (KM)",
+        lbl_min_price: "Min Fare", lbl_max_price: "Max Fare",
+        ph_pickup: "e.g. 2.0 (0 = Unlimited)",
+        ph_min_price: "e.g. 100", ph_max_price: "0 = Unlimited",
+        hint_dist: "Set 0 on pickup distance or fare fields for unlimited.",
+        card_rating: "Passenger Rating Filter",
+        lbl_rating: "Minimum Passenger Rating (0.0 – 5.0)", ph_rating: "e.g. 4.5",
+        hint_rating: "Orders below minimum rating are skipped from the list.",
+        card_whitelist: "Priority / Whitelist Area",
+        card_blacklist: "Blocked Area",
+        lbl_csv: "Separate each keyword/area with a comma (,)",
+        ph_whitelist: "e.g. airport,central,mall",
+        ph_blacklist: "e.g. port,industrial,suburb",
+        hint_whitelist: "When enabled, only accepts orders whose dropoff (Point B) matches listed areas.",
+        hint_blacklist: "Orders whose dropoff (Point B) matches any keyword above will be skipped.",
+        btn_start: "START", btn_stop: "STOP", btn_acc: "ACCESSIBILITY",
+        btn_save: "SAVE SETTINGS", btn_save_dirty: "SAVE CHANGES ●",
+        toast_saved: "Settings saved, ready to start",
+        toast_save_first: "Save settings first before starting!",
+        toast_no_internet: "No internet connection! Turn on internet first.",
+        toast_need_acc: "Enable Accessibility first!",
+        toast_need_indrive: "Please install the inDriver app first!",
+        toast_started: "DMSV2 PRO started",
+        toast_stopped: "DMSV2 PRO stopped",
+        toast_lang: "Language changed: English",
+        toast_music_on: "Music: ON",
+        toast_music_off: "Music: OFF"
+      }
+    };
+
+    var TOGGLE_IDS = [
+      "quick_pick", "support_berantai", "only_kurir",
+      "skip_deskripsi", "skip_transfer_ovo", "skip_qris", "skip_multi_stop",
+      "order_sound_enabled", "ghost_mode_enabled", "ping_booster_enabled",
+      "list_refresh_enabled", "auto_bid_highest", "min_rating_enabled"
+    ];
+
+    var VALID_ARRIVAL_MODES = ["auto", "1", "2", "3", "5", "10", "15", "off"];
+    var VALID_BID_LEVELS = ["wajar", "sedang", "tinggi"];
+
+    var currentLang = "id";
+    var filterMode = "off";
+    var arrivalTimeMode = "auto";
+    var autoBidLevel = "wajar";
+    var svcRunning = false;
+    var accEnabled = false;
+    var musicEnabled = true;
+    var isOnline = true;
+    var toastTimer = null;
+    var lastClockDateKey = "";
+
+    var hasUnsavedChanges = false;
+    var lastSavedSnapshot = "";
+    var lastSavedConfigObj = null;
+
+    function tr(key) {
+      var dict = I18N[currentLang] || I18N.id;
+      return dict[key] !== undefined ? dict[key] : (I18N.id[key] || key);
+    }
+
+    function cloneConfig(obj) {
+      var out = {};
+      if (!obj) return out;
+      for (var k in obj) {
+        if (obj.hasOwnProperty(k)) {
+          out[k] = obj[k];
+        }
+      }
+      return out;
+    }
+
+    function getSettingsSnapshot(cfg) {
+      return JSON.stringify({
+        filter_mode: cfg.filter_mode,
+        arrival_time_mode: cfg.arrival_time_mode,
+        quick_pick: !!cfg.quick_pick,
+        support_berantai: !!cfg.support_berantai,
+        only_kurir: !!cfg.only_kurir,
+        auto_bid_highest: !!cfg.auto_bid_highest,
+        auto_bid_level: cfg.auto_bid_level,
+        skip_deskripsi: !!cfg.skip_deskripsi,
+        skip_transfer_ovo: !!cfg.skip_transfer_ovo,
+        skip_qris: !!cfg.skip_qris,
+        skip_multi_stop: !!cfg.skip_multi_stop,
+        order_sound_enabled: !!cfg.order_sound_enabled,
+        ghost_mode_enabled: !!cfg.ghost_mode_enabled,
+        ping_booster_enabled: !!cfg.ping_booster_enabled,
+        ping_booster_host: cfg.ping_booster_host,
+        list_refresh_enabled: !!cfg.list_refresh_enabled,
+        refresh_speed_ms: cfg.refresh_speed_ms,
+        max_jarak: cfg.max_jarak,
+        min_harga: cfg.min_harga,
+        max_harga: cfg.max_harga,
+        min_rating_enabled: !!cfg.min_rating_enabled,
+        min_rating: cfg.min_rating,
+        whitelist_area_enabled: !!cfg.whitelist_area_enabled,
+        whitelist_area_list: cfg.whitelist_area_list,
+        blok_area_enabled: !!cfg.blok_area_enabled,
+        blok_area_list: cfg.blok_area_list
+      });
+    }
+
+    function checkDirtyState() {
+      var curSnap = getSettingsSnapshot(collectConfig());
+      hasUnsavedChanges = (lastSavedSnapshot !== "" && curSnap !== lastSavedSnapshot);
+      renderStatus();
+    }
+
+    function onSettingChanged() {
+      updateCounter();
+      checkDirtyState();
+    }
+
+    function shakeSaveButton() {
+      var btn = document.getElementById("btnSave");
+      btn.classList.remove("shake");
+      void btn.offsetWidth;
+      btn.classList.add("shake");
+    }
+
+    function renderMusicUi() {
+      var btn = document.getElementById("btnMusic");
+      var iconOn = document.getElementById("iconMusicOn");
+      var iconOff = document.getElementById("iconMusicOff");
+      if (musicEnabled) {
+        btn.classList.add("on");
+        iconOn.style.display = "block";
+        iconOff.style.display = "none";
+      } else {
+        btn.classList.remove("on");
+        iconOn.style.display = "none";
+        iconOff.style.display = "block";
+      }
+    }
+
+    function toggleMusic() {
+      musicEnabled = !musicEnabled;
+      renderMusicUi();
+      if (window.DMSBridge && window.DMSBridge.setMusicEnabled) {
+        window.DMSBridge.setMusicEnabled(musicEnabled);
+      }
+      showToast(musicEnabled ? tr("toast_music_on") : tr("toast_music_off"));
+    }
+
+    window.syncMusicState = function(isOn) {
+      musicEnabled = !!isOn;
+      renderMusicUi();
+    };
+
+    window.syncNetworkState = function(online) {
+      isOnline = !!online;
+      renderStatus();
+    };
+
+    window.syncMonitoringStats = function(skippedCount, completedCount) {
+      var elSkip = document.getElementById("statSkipped");
+      var elDone = document.getElementById("statCompleted");
+      if (elSkip) elSkip.textContent = String(parseInt(skippedCount, 10) || 0);
+      if (elDone) elDone.textContent = String(parseInt(completedCount, 10) || 0);
+    };
+
+    function checkLiveOnline() {
+      if (window.DMSBridge && window.DMSBridge.isOnline) {
+        isOnline = !!window.DMSBridge.isOnline();
+      } else if (typeof navigator !== "undefined" && typeof navigator.onLine === "boolean") {
+        isOnline = navigator.onLine;
+      }
+      return isOnline;
+    }
+
+    function applyLanguage() {
+      var nodes = document.querySelectorAll("[data-i18n]");
+      for (var i = 0; i < nodes.length; i++) {
+        var k = nodes[i].getAttribute("data-i18n");
+        nodes[i].textContent = tr(k);
+      }
+
+      document.getElementById("ping_booster_host").placeholder = tr("ph_ping_host");
+      document.getElementById("refresh_speed_ms").placeholder = tr("ph_refresh");
+      document.getElementById("max_jarak").placeholder = tr("ph_pickup");
+      document.getElementById("min_harga").placeholder = tr("ph_min_price");
+      document.getElementById("max_harga").placeholder = tr("ph_max_price");
+      document.getElementById("min_rating").placeholder = tr("ph_rating");
+      document.getElementById("whitelist_area_list").placeholder = tr("ph_whitelist");
+      document.getElementById("blok_area_list").placeholder = tr("ph_blacklist");
+
+      document.getElementById("btnLang").textContent = currentLang.toUpperCase() + " ▾";
+
+      var opts = document.querySelectorAll(".lang-opt");
+      for (var j = 0; j < opts.length; j++) {
+        if (opts[j].getAttribute("data-lang") === currentLang) {
+          opts[j].classList.add("active");
+        } else {
+          opts[j].classList.remove("active");
+        }
+      }
+
+      updateClock();
+      updateModeUi();
+      updatePingUi();
+      updateArrivalUi();
+      updateRefreshUi();
+      updateAutoBidUi();
+      updateRatingUi();
+      renderAllChips();
+      updateCounter();
+      renderMusicUi();
+      renderStatus();
+    }
+
+    function openLangModal() {
+      document.getElementById("langModal").classList.add("open");
+    }
+
+    function closeLangModal() {
+      document.getElementById("langModal").classList.remove("open");
+    }
+
+    function selectLanguage(lang) {
+      currentLang = (lang === "en") ? "en" : "id";
+      applyLanguage();
+      closeLangModal();
+      if (window.DMSBridge && window.DMSBridge.setLanguage) {
+        window.DMSBridge.setLanguage(currentLang);
+      }
+      if (lastSavedConfigObj) {
+        lastSavedConfigObj.app_lang = currentLang;
+      }
+      showToast(tr("toast_lang"));
+    }
+
+    function updateClock() {
+      var dict = I18N[currentLang] || I18N.id;
+      var d = new Date();
+      function pad(n) { return n < 10 ? "0" + n : n; }
+      var text = dict.days[d.getDay()] + " | " + pad(d.getDate()) + " " + dict.months[d.getMonth()] + " " + d.getFullYear() +
+        " | " + pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+      document.getElementById("liveClock").textContent = text;
+
+      var dateKey = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+      if (lastClockDateKey && lastClockDateKey !== dateKey) {
+        window.syncMonitoringStats(0, 0);
+        if (window.DMSBridge && window.DMSBridge.checkDailyReset) {
+          window.DMSBridge.checkDailyReset();
+        }
+      }
+      lastClockDateKey = dateKey;
+    }
+    setInterval(updateClock, 1000);
+
+    function showToast(msg) {
+      var el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() { el.classList.remove("show"); }, 2200);
+    }
+
+    window.setBrandIcon = function(dataUri) {
+      if (!dataUri) return;
+      var img = document.getElementById("brandIconImg");
+      var fallback = document.getElementById("brandIconFallback");
+      img.onload = function() {
+        img.style.display = "block";
+        fallback.style.display = "none";
+      };
+      img.src = dataUri;
+    };
+
+    function setFilterMode(mode) {
+      filterMode = mode || "off";
+      updateModeUi();
+      onSettingChanged();
+    }
+
+    function updateModeUi() {
+      var btns = document.querySelectorAll(".mode-btn");
+      for (var i = 0; i < btns.length; i++) {
+        if (btns[i].getAttribute("data-mode") === filterMode) {
+          btns[i].classList.add("active");
+        } else {
+          btns[i].classList.remove("active");
+        }
+      }
+
+      var pill = document.getElementById("modePill");
+      pill.classList.remove("accent");
+      if (filterMode === "all") {
+        pill.textContent = tr("pill_all");
+        pill.classList.add("accent");
+      } else if (filterMode === "sortir_skip") {
+        pill.textContent = tr("pill_skip");
+        pill.classList.add("accent");
+      } else if (filterMode === "sortir_noskip") {
+        pill.textContent = tr("pill_noskip");
+        pill.classList.add("accent");
+      } else {
+        pill.textContent = tr("pill_manual");
+      }
+    }
+
+    function setPingPreset(host) {
+      document.getElementById("ping_booster_host").value = host;
+      updatePingUi();
+      checkDirtyState();
+    }
+
+    function getPingHostValue() {
+      var raw = String(document.getElementById("ping_booster_host").value || "").trim();
+      return raw.length > 0 ? raw : "1.1.1.1";
+    }
+
+    function updatePingUi() {
+      var enabled = document.getElementById("ping_booster_enabled").checked;
+      var host = getPingHostValue();
+      var pill = document.getElementById("pingPill");
+      var wrap = document.getElementById("pingControlWrap");
+
+      if (enabled) {
+        pill.textContent = host;
+        pill.classList.add("accent");
+        if (wrap) wrap.style.opacity = "1";
+      } else {
+        pill.textContent = "OFF";
+        pill.classList.remove("accent");
+        if (wrap) wrap.style.opacity = "0.52";
+      }
+
+      var btns = document.querySelectorAll(".ping-preset");
+      for (var i = 0; i < btns.length; i++) {
+        if (btns[i].getAttribute("data-host") === host) {
+          btns[i].classList.add("active");
+        } else {
+          btns[i].classList.remove("active");
+        }
+      }
+    }
+
+    function setArrivalMode(mode) {
+      arrivalTimeMode = (VALID_ARRIVAL_MODES.indexOf(mode) >= 0) ? mode : "auto";
+      updateArrivalUi();
+      onSettingChanged();
+    }
+
+    function updateArrivalUi() {
+      var btns = document.querySelectorAll(".arrival-preset");
+      for (var i = 0; i < btns.length; i++) {
+        if (btns[i].getAttribute("data-eta") === arrivalTimeMode) {
+          btns[i].classList.add("active");
+        } else {
+          btns[i].classList.remove("active");
+        }
+      }
+
+      var pill = document.getElementById("arrivalPill");
+      pill.classList.remove("accent");
+      if (arrivalTimeMode === "off") {
+        pill.textContent = "OFF";
+      } else if (arrivalTimeMode === "auto") {
+        pill.textContent = tr("eta_pill_auto");
+        pill.classList.add("accent");
+      } else {
+        pill.textContent = arrivalTimeMode + " " + tr("eta_pill_unit");
+        pill.classList.add("accent");
+      }
+    }
+
+    function setRefreshPreset(ms) {
+      document.getElementById("refresh_speed_ms").value = ms;
+      updateRefreshUi();
+      checkDirtyState();
+    }
+
+    function getRefreshSpeedMs() {
+      var raw = document.getElementById("refresh_speed_ms").value;
+      if (raw === "" || raw === null) return 500;
+      var val = parseInt(raw, 10);
+      if (isNaN(val)) return 500;
+      if (val < 100) val = 100;
+      return val;
+    }
+
+    function updateRefreshUi() {
+      var enabled = document.getElementById("list_refresh_enabled").checked;
+      var val = getRefreshSpeedMs();
+
+      var pill = document.getElementById("refreshPill");
+      if (enabled) {
+        var modeLabel = val <= 200 ? tr("spd_tag_super") : (val <= 600 ? tr("spd_tag_fast") : (val <= 1200 ? tr("spd_tag_normal") : tr("spd_tag_slow")));
+        pill.textContent = val + " MS • " + modeLabel;
+        pill.classList.add("accent");
+      } else {
+        pill.textContent = "OFF";
+        pill.classList.remove("accent");
+      }
+
+      var btns = document.querySelectorAll(".refresh-preset");
+      for (var i = 0; i < btns.length; i++) {
+        var pVal = parseInt(btns[i].getAttribute("data-ms"), 10);
+        if (pVal === val) {
+          btns[i].classList.add("active");
+        } else {
+          btns[i].classList.remove("active");
+        }
+      }
+    }
+
+    function setAutoBidLevel(level) {
+      autoBidLevel = (VALID_BID_LEVELS.indexOf(level) >= 0) ? level : "wajar";
+      updateAutoBidUi();
+      onSettingChanged();
+    }
+
+    function updateAutoBidUi() {
+      var enabled = document.getElementById("auto_bid_highest").checked;
+      var pill = document.getElementById("bidPill");
+      var row = document.getElementById("bidOptionRow");
+
+      if (enabled) {
+        if (autoBidLevel === "tinggi") {
+          pill.textContent = tr("bid_tag_tinggi");
+        } else if (autoBidLevel === "sedang") {
+          pill.textContent = tr("bid_tag_sedang");
+        } else {
+          pill.textContent = tr("bid_tag_wajar");
+        }
+        pill.classList.add("accent");
+        row.classList.remove("dimmed");
+      } else {
+        pill.textContent = "OFF";
+        pill.classList.remove("accent");
+        row.classList.add("dimmed");
+      }
+
+      var btns = document.querySelectorAll(".bid-preset");
+      for (var i = 0; i < btns.length; i++) {
+        if (btns[i].getAttribute("data-bid") === autoBidLevel) {
+          btns[i].classList.add("active");
+        } else {
+          btns[i].classList.remove("active");
+        }
+      }
+    }
+
+    function setRatingPreset(val) {
+      document.getElementById("min_rating").value = val;
+      updateRatingUi();
+      checkDirtyState();
+    }
+
+    function getMinRatingValue() {
+      var raw = String(document.getElementById("min_rating").value || "").replace(",", ".");
+      var val = parseFloat(raw);
+      if (isNaN(val) || val < 0) val = 0;
+      if (val > 5) val = 5;
+      return val;
+    }
+
+    function updateRatingUi() {
+      var enabled = document.getElementById("min_rating_enabled").checked;
+      var val = getMinRatingValue();
+
+      var pill = document.getElementById("ratingPill");
+      if (enabled) {
+        pill.textContent = "MIN " + val.toFixed(1) + " ★";
+        pill.classList.add("amber");
+      } else {
+        pill.textContent = "OFF";
+        pill.classList.remove("amber");
+      }
+
+      var btns = document.querySelectorAll(".rating-preset");
+      for (var i = 0; i < btns.length; i++) {
+        var pVal = parseFloat(btns[i].getAttribute("data-rating"));
+        if (Math.abs(pVal - val) < 0.01) {
+          btns[i].classList.add("active");
+        } else {
+          btns[i].classList.remove("active");
+        }
+      }
+    }
+
+    function parseCsv(inputId) {
+      var raw = document.getElementById(inputId).value || "";
+      var parts = raw.split(",");
+      var cleaned = [];
+      for (var i = 0; i < parts.length; i++) {
+        var item = parts[i].trim();
+        if (item.length > 0) {
+          cleaned.push(item);
+        }
+      }
+      return cleaned;
+    }
+
+    function renderChipSection(inputId, toggleId, pillId, wrapId, isWhitelist) {
+      var items = parseCsv(inputId);
+      var enabled = document.getElementById(toggleId).checked;
+      var pill = document.getElementById(pillId);
+      var wrap = document.getElementById(wrapId);
+
+      pill.textContent = items.length + " " + tr("area_suffix");
+      pill.classList.remove("danger");
+      pill.classList.remove("success");
+      if (enabled && items.length > 0) {
+        pill.classList.add(isWhitelist ? "success" : "danger");
+      }
+
+      wrap.innerHTML = "";
+      for (var i = 0; i < items.length; i++) {
+        var span = document.createElement("span");
+        span.className = isWhitelist ? "area-chip whitelist" : "area-chip";
+        span.textContent = items[i];
+        if (!enabled) {
+          span.style.opacity = "0.45";
+        }
+        wrap.appendChild(span);
+      }
+    }
+
+    function renderAllChips() {
+      renderChipSection("whitelist_area_list", "whitelist_area_enabled", "whitelistCountPill", "whitelistChipWrap", true);
+      renderChipSection("blok_area_list", "blok_area_enabled", "areaCountPill", "areaChipWrap", false);
+    }
+
+    function updateCounter() {
+      var count = (filterMode !== "off") ? 1 : 0;
+      if (arrivalTimeMode !== "off") count++;
+      for (var i = 0; i < TOGGLE_IDS.length; i++) {
+        if (document.getElementById(TOGGLE_IDS[i]).checked) count++;
+      }
+      if (document.getElementById("blok_area_enabled").checked && parseCsv("blok_area_list").length > 0) {
+        count++;
+      }
+      if (document.getElementById("whitelist_area_enabled").checked && parseCsv("whitelist_area_list").length > 0) {
+        count++;
+      }
+      document.getElementById("activeCount").textContent = count + " " + tr("active_suffix");
+    }
+
+    function renderStatus() {
+      var svcDot = document.getElementById("svcDot");
+      var svcText = document.getElementById("svcText");
+      var btn = document.getElementById("btnToggleSvc");
+      var btnSave = document.getElementById("btnSave");
+      var offlineBanner = document.getElementById("offlineBanner");
+
+      btn.classList.remove("running");
+      btn.classList.remove("locked");
+
+      if (isOnline) {
+        offlineBanner.classList.remove("show");
+      } else {
+        offlineBanner.classList.add("show");
+      }
+
+      if (svcRunning) {
+        svcDot.classList.add("on");
+        svcText.textContent = tr("status_active");
+        btn.textContent = tr("btn_stop");
+      } else {
+        svcDot.classList.remove("on");
+        svcText.textContent = tr("status_stop");
+        btn.textContent = tr("btn_start");
+        if (hasUnsavedChanges || !isOnline) {
+          btn.classList.add("locked");
+        } else {
+          btn.classList.add("running");
+        }
+      }
+
+      if (hasUnsavedChanges) {
+        btnSave.textContent = tr("btn_save_dirty");
+        btnSave.classList.add("unsaved");
+      } else {
+        btnSave.textContent = tr("btn_save");
+        btnSave.classList.remove("unsaved");
+      }
+
+      var accDot = document.getElementById("accDot");
+      var accText = document.getElementById("accText");
+      if (accEnabled) {
+        accDot.classList.add("on");
+        accText.textContent = "ON";
+      } else {
+        accDot.classList.remove("on");
+        accText.textContent = "OFF";
+      }
+    }
+
+    function collectConfig() {
+      var cfg = {
+        app_lang: currentLang,
+        svc_running: svcRunning,
+        filter_mode: filterMode,
+        arrival_time_mode: arrivalTimeMode,
+        auto_bid_level: autoBidLevel,
+        ping_booster_host: getPingHostValue(),
+        max_jarak: parseFloat(document.getElementById("max_jarak").value) || 0,
+        min_harga: parseInt(document.getElementById("min_harga").value, 10) || 0,
+        max_harga: parseInt(document.getElementById("max_harga").value, 10) || 0,
+        refresh_speed_ms: getRefreshSpeedMs(),
+        min_rating: getMinRatingValue(),
+        whitelist_area_enabled: document.getElementById("whitelist_area_enabled").checked,
+        whitelist_area_list: (document.getElementById("whitelist_area_list").value || "").trim(),
+        blok_area_enabled: document.getElementById("blok_area_enabled").checked,
+        blok_area_list: (document.getElementById("blok_area_list").value || "").trim()
+      };
+      for (var i = 0; i < TOGGLE_IDS.length; i++) {
+        cfg[TOGGLE_IDS[i]] = document.getElementById(TOGGLE_IDS[i]).checked;
+      }
+      return cfg;
+    }
+
+    function saveConfig() {
+      var cfg = collectConfig();
+      document.getElementById("ping_booster_host").value = cfg.ping_booster_host;
+      document.getElementById("refresh_speed_ms").value = cfg.refresh_speed_ms;
+      updatePingUi();
+      updateRefreshUi();
+      if (window.DMSBridge) {
+        window.DMSBridge.saveConfig(JSON.stringify(cfg));
+      }
+      lastSavedConfigObj = cloneConfig(cfg);
+      lastSavedSnapshot = getSettingsSnapshot(cfg);
+      hasUnsavedChanges = false;
+      renderStatus();
+      showToast(tr("toast_saved"));
+    }
+
+    function toggleService() {
+      if (!svcRunning) {
+        if (!checkLiveOnline()) {
+          renderStatus();
+          showToast(tr("toast_no_internet"));
+          return;
+        }
+        if (hasUnsavedChanges) {
+          showToast(tr("toast_save_first"));
+          shakeSaveButton();
+          return;
+        }
+        if (!accEnabled) {
+          showToast(tr("toast_need_acc"));
+          openAccessibility();
+          return;
+        }
+        if (window.DMSBridge && window.DMSBridge.isInDriveInstalled && !window.DMSBridge.isInDriveInstalled()) {
+          showToast(tr("toast_need_indrive"));
+          return;
+        }
+        svcRunning = true;
+        var startCfg = collectConfig();
+        startCfg.svc_running = true;
+        lastSavedConfigObj = cloneConfig(startCfg);
+        lastSavedSnapshot = getSettingsSnapshot(startCfg);
+        if (window.DMSBridge) {
+          window.DMSBridge.saveConfig(JSON.stringify(startCfg));
+        }
+        renderStatus();
+        showToast(tr("toast_started"));
+        return;
+      }
+
+      svcRunning = false;
+      var stopCfg = cloneConfig(lastSavedConfigObj || collectConfig());
+      stopCfg.svc_running = false;
+      stopCfg.app_lang = currentLang;
+      lastSavedConfigObj = stopCfg;
+      if (window.DMSBridge) {
+        window.DMSBridge.saveConfig(JSON.stringify(stopCfg));
+      }
+      renderStatus();
+      showToast(tr("toast_stopped"));
+    }
+
+    function openAccessibility() {
+      if (window.DMSBridge) {
+        window.DMSBridge.openAccessibility();
+      } else {
+        showToast(tr("btn_acc"));
+      }
+    }
+
+    function openGroup() {
+      if (window.DMSBridge) {
+        window.DMSBridge.openGroup("https://t.me/DmsV2");
+      }
+    }
+
+    window.syncFromAndroid = function(jsonStr, isAccOn, savedLang, isMusicOn, isNetOnline) {
+      accEnabled = !!isAccOn;
+      if (typeof isMusicOn === "boolean") {
+        musicEnabled = isMusicOn;
+      }
+      if (typeof isNetOnline === "boolean") {
+        isOnline = isNetOnline;
+      }
+      try {
+        var cfg = JSON.parse(jsonStr || "{}");
+        svcRunning = !!cfg.svc_running;
+
+        if (savedLang === "id" || savedLang === "en") {
+          currentLang = savedLang;
+        } else if (cfg.app_lang === "id" || cfg.app_lang === "en") {
+          currentLang = cfg.app_lang;
+        } else {
+          currentLang = "id";
+        }
+
+        if (typeof cfg.filter_mode === "string") {
+          filterMode = cfg.filter_mode;
+        } else {
+          filterMode = "off";
+        }
+
+        if (typeof cfg.arrival_time_mode === "string" && VALID_ARRIVAL_MODES.indexOf(cfg.arrival_time_mode) >= 0) {
+          arrivalTimeMode = cfg.arrival_time_mode;
+        } else {
+          arrivalTimeMode = "auto";
+        }
+
+        if (typeof cfg.auto_bid_level === "string" && VALID_BID_LEVELS.indexOf(cfg.auto_bid_level) >= 0) {
+          autoBidLevel = cfg.auto_bid_level;
+        } else {
+          autoBidLevel = "wajar";
+        }
+
+        for (var i = 0; i < TOGGLE_IDS.length; i++) {
+          var id = TOGGLE_IDS[i];
+          if (typeof cfg[id] === "boolean") {
+            document.getElementById(id).checked = cfg[id];
+          }
+        }
+
+        if (typeof cfg.ping_booster_host === "string" && cfg.ping_booster_host.trim().length > 0) {
+          document.getElementById("ping_booster_host").value = cfg.ping_booster_host.trim();
+        } else {
+          document.getElementById("ping_booster_host").value = "1.1.1.1";
+        }
+
+        if (cfg.max_jarak !== undefined) document.getElementById("max_jarak").value = cfg.max_jarak;
+        if (cfg.min_harga !== undefined) document.getElementById("min_harga").value = cfg.min_harga;
+        if (cfg.max_harga !== undefined) document.getElementById("max_harga").value = cfg.max_harga;
+        if (cfg.refresh_speed_ms !== undefined) {
+          var savedMs = parseInt(cfg.refresh_speed_ms, 10);
+          document.getElementById("refresh_speed_ms").value = isNaN(savedMs) ? 500 : Math.max(100, savedMs);
+        }
+        if (cfg.min_rating !== undefined) {
+          document.getElementById("min_rating").value = cfg.min_rating;
+        }
+        if (typeof cfg.whitelist_area_enabled === "boolean") {
+          document.getElementById("whitelist_area_enabled").checked = cfg.whitelist_area_enabled;
+        }
+        if (typeof cfg.whitelist_area_list === "string") {
+          document.getElementById("whitelist_area_list").value = cfg.whitelist_area_list;
+        }
+        if (typeof cfg.blok_area_enabled === "boolean") {
+          document.getElementById("blok_area_enabled").checked = cfg.blok_area_enabled;
+        }
+        if (typeof cfg.blok_area_list === "string") {
+          document.getElementById("blok_area_list").value = cfg.blok_area_list;
+        }
+      } catch (e) {}
+
+      var syncedCfg = collectConfig();
+      lastSavedConfigObj = cloneConfig(syncedCfg);
+      lastSavedSnapshot = getSettingsSnapshot(syncedCfg);
+      hasUnsavedChanges = false;
+      applyLanguage();
+    };
+
+    var initCfg = collectConfig();
+    lastSavedConfigObj = cloneConfig(initCfg);
+    lastSavedSnapshot = getSettingsSnapshot(initCfg);
+    applyLanguage();
+</script>
+  </body>
+</html>
+
