@@ -234,6 +234,28 @@
       color: #F87171;
     }
 
+    /* Daily Earnings Card */
+    .earnings-box {
+      background: var(--surface);
+      border: 1px solid rgba(16, 185, 129, 0.22);
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+      box-shadow: var(--inset-field);
+    }
+    .earnings-val {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: 0.4px;
+      color: #34D399;
+    }
+    .earnings-sub {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
     /* Monitoring Card */
     .monitor-grid {
       display: grid;
@@ -712,7 +734,7 @@
       animation: shakeBtn 0.32s ease;
     }
 
-    /* Language Modal */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -802,6 +824,39 @@
       background: rgba(255, 122, 47, 0.22);
       color: #FF8E53;
     }
+    .confirm-msg {
+      font-size: 12.5px;
+      color: #CBD5E1;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .confirm-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .btn-modal-cancel {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #E2E8F0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-modal-force {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #F87171;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-modal-cancel:active,
+    .btn-modal-force:active { transform: scale(0.97); }
 
     /* Toast */
     .toast {
@@ -849,6 +904,21 @@
 			<div><span class="lang-name">English</span><span class="lang-region">English / Asia</span></div>
 			<span class="lang-code-pill">EN</span>
 		  </button>
+		</div>
+	  </div>
+	</div>
+
+	<!-- Modal Konfirmasi Darurat Berhenti Saat Order Berlangsung -->
+	<div id="stopTripModal" class="modal-backdrop" onclick="if(event.target===this) closeStopTripModal()">
+	  <div class="modal-box">
+		<div class="modal-head">
+		  <div class="modal-title" data-i18n="stop_trip_title">Orderan Sedang Berlangsung</div>
+		  <button type="button" class="modal-close" onclick="closeStopTripModal()">&times;</button>
+		</div>
+		<div class="confirm-msg" data-i18n="stop_trip_msg">Gunakan tombol Pause di floating agar orderan selesai &amp; pendapatan tetap tercatat stabil. Tetap paksa hentikan bot?</div>
+		<div class="confirm-actions">
+		  <button type="button" class="btn-modal-cancel" onclick="closeStopTripModal()" data-i18n="btn_cancel">Batal</button>
+		  <button type="button" class="btn-modal-force" onclick="confirmForceStop()" data-i18n="btn_force_stop">Tetap Berhenti</button>
 		</div>
 	  </div>
 	</div>
@@ -913,6 +983,19 @@
 		<line x1="12" y1="20" x2="12.01" y2="20"/>
 	  </svg>
 	  <span data-i18n="banner_offline">Tidak ada koneksi internet — Layanan tidak dapat diaktifkan</span>
+	</div>
+
+	<!-- Pendapatan Harian -->
+	<div class="card">
+	  <div class="card-head">
+		<div class="card-title" data-i18n="card_earnings">Pendapatan Harian</div>
+		<span class="pill-tag success" data-i18n="pill_today">HARI INI</span>
+	  </div>
+
+	  <div class="earnings-box">
+		<div id="statEarnings" class="earnings-val">Rp 0</div>
+		<div class="earnings-sub" data-i18n="earn_sub">Total ongkos dari perjalanan selesai</div>
+	  </div>
 	</div>
 
 	<!-- Monitoring Realtime -->
@@ -1272,6 +1355,11 @@
         days: ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"],
         months: ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"],
         select_language: "Pilih Bahasa",
+        stop_trip_title: "Orderan Sedang Berlangsung",
+        stop_trip_msg: "Gunakan tombol Pause di floating agar orderan selesai & pendapatan tetap tercatat stabil. Tetap paksa hentikan bot?",
+        btn_cancel: "Batal",
+        btn_force_stop: "Tetap Berhenti",
+        toast_trip_ongoing: "Orderan sedang berlangsung",
         btn_group: "ADMIN",
         stat_svc: "STATUS",
         stat_acc: "ACCESSIBILITY",
@@ -1281,6 +1369,9 @@
         active_suffix: "AKTIF",
         area_suffix: "AREA",
         banner_offline: "Tidak ada koneksi internet — Layanan tidak dapat diaktifkan",
+        card_earnings: "Pendapatan Harian",
+        pill_today: "HARI INI",
+        earn_sub: "Total ongkos dari perjalanan selesai",
         card_monitoring: "Monitoring Order",
         pill_live: "REALTIME",
         mon_skipped_t: "Order Dilewati",
@@ -1356,6 +1447,11 @@
         days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
         months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
         select_language: "Select Language",
+        stop_trip_title: "Order In Progress",
+        stop_trip_msg: "Use Pause on the floating icon so completed orders & daily earnings stay tracked reliably. Force stop bot anyway?",
+        btn_cancel: "Cancel",
+        btn_force_stop: "Force Stop",
+        toast_trip_ongoing: "Order is currently in progress",
         btn_group: "ADMIN",
         stat_svc: "STATUS",
         stat_acc: "ACCESSIBILITY",
@@ -1365,6 +1461,9 @@
         active_suffix: "ON",
         area_suffix: "AREAS",
         banner_offline: "No internet connection — Service cannot be activated",
+        card_earnings: "Daily Earnings",
+        pill_today: "TODAY",
+        earn_sub: "Total fare from completed trips",
         card_monitoring: "Order Monitoring",
         pill_live: "REALTIME",
         mon_skipped_t: "Skipped Orders",
@@ -1468,6 +1567,12 @@
       return dict[key] !== undefined ? dict[key] : (I18N.id[key] || key);
     }
 
+    function formatRupiah(amount) {
+      var n = Math.max(0, Math.floor(Number(amount) || 0));
+      var str = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      return "Rp " + str;
+    }
+
     function cloneConfig(obj) {
       var out = {};
       if (!obj) return out;
@@ -1562,11 +1667,15 @@
       renderStatus();
     };
 
-    window.syncMonitoringStats = function(skippedCount, completedCount) {
+    window.syncMonitoringStats = function(skippedCount, completedCount, earningsAmount) {
       var elSkip = document.getElementById("statSkipped");
       var elDone = document.getElementById("statCompleted");
+      var elEarn = document.getElementById("statEarnings");
       if (elSkip) elSkip.textContent = String(parseInt(skippedCount, 10) || 0);
       if (elDone) elDone.textContent = String(parseInt(completedCount, 10) || 0);
+      if (elEarn && earningsAmount !== undefined) {
+        elEarn.textContent = formatRupiah(earningsAmount);
+      }
     };
 
     function checkLiveOnline() {
@@ -1626,6 +1735,14 @@
       document.getElementById("langModal").classList.remove("open");
     }
 
+    function openStopTripModal() {
+      document.getElementById("stopTripModal").classList.add("open");
+    }
+
+    function closeStopTripModal() {
+      document.getElementById("stopTripModal").classList.remove("open");
+    }
+
     function selectLanguage(lang) {
       currentLang = (lang === "en") ? "en" : "id";
       applyLanguage();
@@ -1649,7 +1766,7 @@
 
       var dateKey = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
       if (lastClockDateKey && lastClockDateKey !== dateKey) {
-        window.syncMonitoringStats(0, 0);
+        window.syncMonitoringStats(0, 0, 0);
         if (window.DMSBridge && window.DMSBridge.checkDailyReset) {
           window.DMSBridge.checkDailyReset();
         }
@@ -2038,6 +2155,24 @@
       showToast(tr("toast_saved"));
     }
 
+    function stopServiceNow() {
+      svcRunning = false;
+      var stopCfg = cloneConfig(lastSavedConfigObj || collectConfig());
+      stopCfg.svc_running = false;
+      stopCfg.app_lang = currentLang;
+      lastSavedConfigObj = stopCfg;
+      if (window.DMSBridge) {
+        window.DMSBridge.saveConfig(JSON.stringify(stopCfg));
+      }
+      renderStatus();
+      showToast(tr("toast_stopped"));
+    }
+
+    function confirmForceStop() {
+      closeStopTripModal();
+      stopServiceNow();
+    }
+
     function toggleService() {
       if (!svcRunning) {
         if (!checkLiveOnline()) {
@@ -2072,16 +2207,13 @@
         return;
       }
 
-      svcRunning = false;
-      var stopCfg = cloneConfig(lastSavedConfigObj || collectConfig());
-      stopCfg.svc_running = false;
-      stopCfg.app_lang = currentLang;
-      lastSavedConfigObj = stopCfg;
-      if (window.DMSBridge) {
-        window.DMSBridge.saveConfig(JSON.stringify(stopCfg));
+      if (window.DMSBridge && window.DMSBridge.isTripOngoing && window.DMSBridge.isTripOngoing()) {
+        showToast(tr("toast_trip_ongoing"));
+        openStopTripModal();
+        return;
       }
-      renderStatus();
-      showToast(tr("toast_stopped"));
+
+      stopServiceNow();
     }
 
     function openAccessibility() {
@@ -2177,6 +2309,7 @@
       lastSavedConfigObj = cloneConfig(syncedCfg);
       lastSavedSnapshot = getSettingsSnapshot(syncedCfg);
       hasUnsavedChanges = false;
+      closeStopTripModal();
       applyLanguage();
     };
 
@@ -2187,4 +2320,3 @@
 </script>
   </body>
 </html>
-
